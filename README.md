@@ -5,7 +5,7 @@
 
 - 界面：Kotlin + Jetpack Compose（Material 3 蓝黑主题）
 - 监控：算力曲线（TMAC/s，1 秒采样）、NPU/CPU 温度、电池温度与功率、内存、accepted/rejected 计数
-- 权限：仅 `INTERNET`、`ACCESS_NETWORK_STATE`、`WAKE_LOCK`、`FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_SPECIAL_USE`、`POST_NOTIFICATIONS`
+- 权限：仅 `INTERNET`、`ACCESS_NETWORK_STATE`、`WAKE_LOCK`、`FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_SPECIAL_USE`、`POST_NOTIFICATIONS`、`POST_PROMOTED_NOTIFICATIONS`（Android 16 Live Update，用于把常驻挖矿通知提升为流体云卡片）
 - 矿池与钱包地址完全由用户输入，默认留空，不内置任何账号信息
 
 ## 安装
@@ -47,7 +47,7 @@
 
 App 每次启动都会自检：SoC 厂商/型号、FastRPC 运行库、APK 载荷完整性，并跑一次 **CPU + Hexagon HMX 对官方 golden 向量的逐位自检**；
 随后对实际 compound 内核跑一次无网络的 app-check（2 jobs / 4 batches / 128 nonces）。
-任何一项失败都会显示“此机型不支持”并禁用挖矿，不会在错误硬件上计算。
+任何一项失败都会显示“这台手机暂不支持”并禁用挖矿，不会在错误硬件上计算。
 
 ## ⚠️ 安全与风险须知
 
@@ -125,7 +125,7 @@ CI 开箱即用；如需改用自备镜像，可在 Settings → Secrets and var
 ### 设备上手动验证
 
 ```bash
-adb install -r out/prl-npu-miner-*.apk
+adb install -r out/app-*.apk
 adb shell am start -n com.tridefender.npupearl/.MainActivity
 ```
 
